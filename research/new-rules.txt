@@ -1,0 +1,146 @@
+# Gaming: platforms and launchers
+steam file locked	16	\bcontent\s+file\s+locked\b	Content file locked
+steam disk write	23	\bdisk\s+(write|read)\s+error\b	Disk write error
+steam update error	16	\bcorrupt\s+(update|content)\s+files\b	Corrupt update files
+steam offline servers	19	\b(could\s*n[o']?t|unable\s+to)\s+connect\s+to\s+(the\s+)?steam\s+(network|servers?)\b	Could not connect to the Steam network
+steam init	16	\bfailed\s+to\s+initiali[sz]e\s+steam\b|\bsteam\s+must\s+be\s+running\b	Failed to initialize Steam
+launch failed	23	\b(failed|unable)\s+to\s+(launch|start)\s+(the\s+)?game\b	Failed to launch game
+cloud sync	25	\b(unable\s+to\s+sync|cloud\s+sync\s+(error|failed|conflict))\b	Steam was unable to sync your files
+epic services	12	\bwe('?re|\s+are)\s+having\s+trouble\s+connecting\s+to\b	We're having trouble connecting to the Epic Games servers
+verify game files	10	\bverify(ing)?\s+(the\s+)?integrity\s+of\s+(the\s+)?game\s+files\b	Verify integrity of game files
+shader compile	10	\b(compiling|preparing|optimi[sz]ing)\s+shaders\b	Compiling shaders 12%
+vanguard restart	15	\brequires\s+a\s+(system\s+)?restart\s+to\s+play\b	Your game requires a system restart to play
+vanguard code	18	\bVAN(\s*:\s*|\s+)-?\d{1,4}\b|\bVAN\s*:\s*RESTRICTION\b	Error VAN 9003
+login queue	16	\byou\s+are\s+in\s+(the\s+|a\s+)?(login\s+)?queue\b|\bplayers?\s+ahead\s+of\s+you\b	2314 players ahead of you
+maintenance	17	\b(servers?\s+(are\s+)?(down|undergoing)\s+(for\s+)?maintenance|down\s+for\s+maintenance)\b	Servers are down for maintenance
+login servers	19	\b(unable|failed)\s+to\s+(log\s*in|connect)\s+to\s+(the\s+)?(game|login|matchmaking)\s+(servers?|service)\b	Unable to connect to the game server
+# Gaming: online and matches
+roblox 277	22	\berror\s+code:?\s*277\b	(Error Code: 277)
+roblox 268	24	\bunexpected\s+client\s+behaviou?r\b	You have been kicked due to unexpected client behavior.
+roblox join	19	\bfailed\s+to\s+connect\s+to\s+the\s+(game|experience)\b	Failed to connect to the Game. (ID = 17: Connection attempt failed.)
+idle kick	21	\b(disconnected|kicked|removed)\s+(for\s+(being\s+)?|due\s+to\s+)(idle|inactivity|inactive|AFK)\b	You were disconnected for being idle 20 minutes
+fortnite full bus	14	\bbattle\s+buses\s+headed\s+out\s+are\s+full\b	Looks like all the Battle Buses headed out are full.
+matchmaking failed	22	\bmatchmaking\s+(error|failed)\b|\bcould\s*n[o']?t\s+connect\s+to\s+the\s+match\b	Weird. We couldn't connect to the match.
+match cancelled	22	\b(match|game)\s+(has\s+been\s+|was\s+)?cancell?ed\b	Match has been cancelled
+host left	23	\bhost\s+(has\s+)?(left|quit|ended|closed)\s+(the\s+)?(game|match|session|lobby|server)\b	The host has left the game
+lobby gone	12	\b(lobby|party|session)\s+(is\s+(full|no\s+longer\s+available)|has\s+been\s+disbanded)\b	This session is no longer available
+version mismatch	14	\b(version\s+mismatch|outdated\s+(server|client)|incompatible\s+client)\b	Outdated client! Please use 1.21
+internal exception	23	\bInternal\s+Exception:?\s*(java|io)\b|\bforcibly\s+closed\s+by\s+the\s+remote\s+host\b	An existing connection was forcibly closed by the remote host
+not whitelisted	11	\bnot\s+white-?listed\s+on\s+this\s+server\b	You are not white-listed on this server!
+leaver penalty	26	\b(leaver\s*(penalty|buster)|low\s+priority\s+queue|abandon(ed)?\s+penalty|matchmaking\s+cooldown)\b	You are in the low priority queue
+team kill	11	\b(friendly\s+fire|team\s*kill(ed|er)?)\b.{0,30}\b(warning|penalty|kick)\b	Friendly fire penalty warning
+# Gaming: single player and progress
+wipe	22	\b(your\s+(squad|team|party)\s+(was|has\s+been)\s+(wiped|eliminated|defeated)|party\s+wiped)\b	Your squad was wiped
+you failed	20	\byou\s+(have\s+)?failed\b|\blevel\s+failed\b|\bstage\s+failed\b	Level failed
+busted	14	\bbusted!|\byou\s+got\s+busted\b	BUSTED! You got busted
+desync death	24	\bdesynchroni[sz](ed|ation)\b	Desynchronized
+out of lives	13	\b(out\s+of\s+lives|no\s+lives\s+(left|remaining)|out\s+of\s+continues)\b	Out of lives
+times up	10	\b(time'?s\s+up!|you\s+ran\s+out\s+of\s+time|out\s+of\s+time!)	Time's up!
+did not finish	17	\b(did\s+not\s+finish|you\s+(were\s+)?disqualified|you\s+(have\s+been\s+)?wrecked)\b	You were disqualified
+low ammo	8	\b(out\s+of\s+ammo|no\s+ammo)\b	Out of ammo
+inventory full	9	\b(your\s+)?(inventory|backpack|bag)\s+is\s+full\b|\byou\s+are\s+(over-?encumbered|carrying\s+too\s+much)\b	Your inventory is full
+broken gear	11	\b(your\s+)?(weapon|pickaxe|shield|sword|armou?r)\s+(has\s+broken|broke\b|is\s+broken)	Your weapon has broken
+not enough currency	9	\bnot\s+enough\s+(gold|coins|gems|credits|mana|resources|v-?bucks|robux)\b|\binsufficient\s+(funds|resources|balance)\b	Not enough gems
+energy wall	13	\b(not\s+enough|out\s+of)\s+(energy|stamina)\b|\benergy\s+refills\s+in\b	Energy refills in 4:59
+unskippable	12	\b(cannot|can'?t)\s+(be\s+skipped|skip\s+this\s+(cutscene|scene))\b|\bcannot\s+pause\s+(during|in)\s+(an?\s+)?online\b	This cutscene cannot be skipped
+autosave warning	10	\bunsaved\s+(progress|data)\s+will\s+be\s+lost\b	All unsaved progress will be lost
+# Movies, series and streaming
+netflix household	21	\b(isn'?t|is\s+not)\s+part\s+of\s+(the|your)\s+netflix\s+household\b	Your TV isn't part of the Netflix Household for this account
+screen limit	20	\b(too\s+many\s+people\s+are\s+using|your\s+account\s+is\s+(already\s+)?in\s+use|being\s+used\s+on\s+too\s+many)\b	Too many people are using your account right now
+still watching	11	\b(are\s+you\s+still\s+(watching|there|listening)|still\s+watching\?)	Are you still watching?
+paused by youtube	14	\bvideo\s+paused\.?\s+continue\s+watching\b	Video paused. Continue watching?
+adblock wall	22	\bad\s*blockers?\s+(are\s+not\s+allowed|violate)\b|\bad\s*blocker\s+detected\b	Ad blockers are not allowed on YouTube
+not a bot	14	\bsign\s+in\s+to\s+confirm\s+(that\s+)?you('?re|\s+are)\s+not\s+a\s+bot\b	Sign in to confirm you're not a bot
+geo blocked	18	\b(not|isn'?t)\s+(yet\s+)?available\s+(yet\s+)?in\s+your\s+(country|region|location|area)\b	HBO Max isn't available in your region yet
+prime location	16	\blocation\s+where\s+we('?re|\s+are)\s+unable\s+to\s+offer\b	You're in a location where we're unable to offer our service
+title unavailable	16	\b(this\s+)?(title|content|movie|episode|show)\s+is\s+(currently\s+|no\s+longer\s+)(unavailable|available)\b	This title is currently unavailable
+playback error	18	\b(playback\s+error|an\s+error\s+occurred\.\s+please\s+try\s+again\s+later|trouble\s+playing\s+(this\s+)?(title|video))\b	We're having trouble playing this title right now.
+cannot play video	17	\b(unable\s+to\s+play|cannot\s+play|can'?t\s+play)\s+(this\s+)?(video|title|content|media)\b	Unable to play video
+vpn blocked	18	\b(you\s+seem\s+to\s+be\s+using|turn\s+off\s+your|disable\s+your)\s+(an?\s+)?(VPN|unblocker)\b	You seem to be using an unblocker or proxy. Please turn off any of these services
+drm error	18	\b(HDCP\s+(error|is\s+not\s+supported)|DRM\s+(license\s+)?error)\b	HDCP error: your display does not support protected content
+plan upgrade	16	\bupgrade\s+(your\s+plan|to\s+premium)\s+to\s+(watch|continue|unlock|keep)\b	Upgrade your plan to watch
+ad break	15	\b(your\s+video\s+will\s+(resume|play|begin)\s+after\s+(the\s+|this\s+)?ads?|ad\s+break\s+in\s+progress|video\s+will\s+play\s+after\s+ad)\b	Your video will resume after this ad
+removed video	12	\bthis\s+video\s+(has\s+been\s+removed|is\s+private|is\s+no\s+longer\s+available)\b	This video has been removed by the uploader
+price hike	21	\b(price|subscription|membership)\s+(is\s+)?(going\s+up|will\s+increase|increasing)\b	Your membership price is going up
+spoiler	16	\b(major\s+spoilers?\s+ahead|spoiler\s+alert)\b	SPOILER ALERT
+# Chill: social, chat, music and browsing
+discord undelivered	15	\byour\s+message\s+could\s+not\s+be\s+delivered\b	Your message could not be delivered.
+voice no route	14	\bRTC\s+Connecting\b|\bNo\s+Route\b.{0,20}\b(voice|RTC)\b	RTC Connecting
+slowmode	9	\bslow\s*mode\s+(is\s+)?enabled\b|\byou\s+are\s+sending\s+messages\s+too\s+quickly\b	You are sending messages too quickly
+blocked you	20	\b(has\s+blocked\s+you|you('?ve|\s+have)\s+been\s+blocked)\b	You have been blocked
+post removed	22	\byour\s+(post|comment|tweet|video)\s+(has\s+been|was)\s+(removed|deleted|taken\s+down)\b	Your comment has been removed
+guidelines strike	26	\b(violates?|violation\s+of|goes\s+against)\s+(our\s+)?community\s+(guidelines|standards)\b|\bcopyright\s+(strike|claim)\b	Your post goes against our Community Standards
+feed broken	10	\b(could\s*n[o']?t\s+refresh\s+feed|posts\s+aren'?t\s+loading\s+right\s+now|failed\s+to\s+load\s+(posts|comments|messages))\b	Couldn't refresh feed
+waiting message	8	\bwaiting\s+for\s+this\s+message\b	Waiting for this message. This may take a while.
+spotify cant play	11	\bcan'?t\s+play\s+(this|the\s+current)\s+(right\s+now|song)\b	Spotify can't play this right now.
+music upsell	12	\b(go\s+premium|get\s+premium)\s+to\b|\byou('?ve|\s+have)\s+run\s+out\s+of\s+skips\b	You've run out of skips
+connect to net	15	\b(check\s+your\s+(internet\s+|network\s+)?connection|there\s+is\s+no\s+internet\s+connection)\b	Check your connection and refresh
+site unreachable	14	\bthis\s+site\s+can'?t\s+be\s+reached\b|\btook\s+too\s+long\s+to\s+respond\b	This site can't be reached
+tab crashed	24	\baw,?\s*snap\b|\bthis\s+page\s+isn'?t\s+working\b|\ba\s+problem\s+repeatedly\s+occurred\b	Aw, Snap!
+cert warning	10	\byour\s+connection\s+is\s+not\s+private\b|\bNET::ERR_CERT\w*	Your connection is not private
+site blocked	19	\bERR_BLOCKED_BY\w*	ERR_BLOCKED_BY_CLIENT
+checking browser	10	\b(checking\s+your\s+browser\s+before|verifying\s+you\s+are\s+human|unusual\s+traffic\s+from\s+your)\b	Our systems have detected unusual traffic from your computer network
+cookie nag	9	\b(accept\s+all\s+cookies|we\s+value\s+your\s+privacy)\b	We value your privacy
+app nag	11	\b(open\s+in\s+(the\s+)?app\s+to|get\s+the\s+app\s+to\s+(continue|see|view)|use\s+the\s+app\s+to\s+continue)\b	Open in the app to continue
+notification nag	8	\bwants\s+to\s+show\s+notifications\b	example.com wants to show notifications
+article limit	11	\byou('?ve|\s+have)\s+(reached\s+your\s+(free\s+)?(article\s+)?limit|read\s+all\s+your\s+free\s+articles)\b	You've reached your free article limit
+out of stock	12	\b(out\s+of\s+stock|sold\s+out)\b	Sorry, this item is sold out
+cart problem	17	\b(item\s+in\s+your\s+cart\s+is\s+no\s+longer\s+available|(promo|coupon|discount)\s+code\s+(is\s+)?(invalid|expired|not\s+valid))\b	Promo code is invalid
+delivery problem	21	\b(your\s+(package|order)\s+(is\s+|has\s+been\s+)?(delayed|cancell?ed)|delivery\s+attempt(ed)?\s+(failed|unsuccessful))\b	Your package is delayed
+username taken	10	\b(username|user\s+name|handle)\s+(is\s+)?(already\s+)?(taken|not\s+available)\b	That username is already taken
+reset code	12	\bverification\s+code\s+(you\s+entered\s+)?is\s+(incorrect|invalid)\b|\b(code|link)\s+has\s+expired\b	This link has expired
+# Coding: languages and tools
+python indent	11	\b(unexpected\s+indent|expected\s+an\s+indented\s+block|unindent\s+does\s+not\s+match)\b	IndentationError unindent does not match any outer indentation level
+pip managed	15	\bexternally-?\s*managed-?\s*environment\b	error: externally-managed-environment
+pip no version	14	\b(no\s+matching\s+distribution\s+found|could\s+not\s+find\s+a\s+version\s+that\s+satisfies)\b	ERROR: No matching distribution found for torch
+java jvm	13	\bcould\s+not\s+(find\s+or\s+load\s+main\s+class|create\s+the\s+Java\s+Virtual\s+Machine)\b	Error: Could not find or load main class Main
+gradle failed	18	\bexecution\s+failed\s+for\s+task\b	Execution failed for task ':app:compileDebugKotlin'.
+rust borrow	13	\b(cannot\s+borrow\b.{0,60}\bas\s+(mutable|immutable)|borrow\s+of\s+moved\s+value|does\s+not\s+live\s+long\s+enough)\b	borrow of moved value: `name`
+go unused	8	\b(declared\s+(and|but)\s+not\s+used|imported\s+and\s+not\s+used)\b	declared and not used: x
+cpp linker	13	\b(unresolved\s+external\s+symbol|ld\s+returned\s+1\s+exit\s+status)\b	collect2: error: ld returned 1 exit status
+ts no property	9	\bproperty\s+'[^'\n]{1,60}'\s+does\s+not\s+exist\s+on\s+type\b	Property 'foo' does not exist on type 'Bar'.
+react hooks	14	\b(too\s+many\s+re-?renders|invalid\s+hook\s+call|hydration\s+failed)\b	Too many re-renders. React limits the number of renders
+js unexpected token	10	\bunexpected\s+(token|end\s+of\s+(JSON\s+)?input)\b	Unexpected token '<', is not valid JSON
+dotnet unassigned	9	\b(does\s+not\s+exist\s+in\s+the\s+current\s+context|use\s+of\s+unassigned\s+local\s+variable)\b	The name 'x' does not exist in the current context
+php fatal	13	\bparse\s+error:.{0,100}\bon\s+line\s+\d+	Parse error: missing semicolon in index.php on line 12
+sql missing	10	\b(no\s+such\s+(table|column)\b|relation\s+""?\w+""?\s+does\s+not\s+exist\b|unknown\s+column\s+')	relation "users" does not exist
+cors	17	\bblocked\s+by\s+CORS\s+policy\b|\bAccess-Control-Allow-Origin\b.{0,40}\b(missing|header\s+is\s+present)\b	has been blocked by CORS policy
+docker daemon	17	\bcannot\s+connect\s+to\s+the\s+docker\s+daemon\b|\bis\s+the\s+docker\s+daemon\s+running\b	Cannot connect to the Docker daemon at unix:///var/run/docker.sock
+k8s crashloop	20	\b(CrashLoopBackOff|ImagePullBackOff|ErrImagePull|OOMKilled)\b	api-7d9f 0/1 CrashLoopBackOff
+ssh denied	16	\bhost\s+key\s+verification\s+failed\b	Host key verification failed.
+git overwrite	16	\bwould\s+be\s+overwritten\s+by\s+(merge|checkout)\b	Your local changes to the following files would be overwritten by merge
+git identity	9	\bplease\s+tell\s+me\s+who\s+you\s+are\b|\bauthor\s+identity\s+unknown\b	*** Please tell me who you are.
+git diverged	13	\b(updates\s+were\s+rejected\s+because|have\s+diverged|need\s+to\s+specify\s+how\s+to\s+reconcile)	hint: Updates were rejected because the remote contains work that you do not have
+merge blocked	15	\b(this\s+branch\s+has\s+conflicts|merging\s+is\s+blocked|changes\s+requested)\b	This branch has conflicts that must be resolved
+execution policy	12	\brunning\s+scripts\s+is\s+disabled\s+on\s+this\s+system\b	File cannot be loaded because running scripts is disabled on this system.
+context limit	12	\b(prompt\s+is\s+too\s+long|context\s+(window|length)\s+(exceeded|limit\s+reached)|maximum\s+context\s+length)\b	This model's maximum context length is 128000 tokens
+intellisense dead	15	\b(language\s+server\s+(has\s+)?crashed|extension\s+host\s+terminated\s+unexpectedly|window\s+is\s+not\s+responding)\b	Extension host terminated unexpectedly
+# Students
+assignment locked	19	\b(this\s+)?(assignment|quiz|test)\s+(was|is)\s+(now\s+)?(locked|closed)\b	This assignment was locked Dec 15 at 11:59pm.
+no attempts	23	\b(no\s+(more\s+)?attempts\s+(left|remaining)|you\s+have\s+used\s+all\s+(your\s+)?attempts)\b	No attempts remaining
+autograder	14	\b(wrong\s+answer|your\s+answer\s+is\s+incorrect|time\s+limit\s+exceeded)\b	Time Limit Exceeded
+plagiarism	21	\b(similarity\s+(score|index)\s*:?\s*([3-9]\d|100)\s*%|flagged\s+for\s+(plagiarism|academic)|AI-?generated\s+content\s+detected)	Similarity index: 64%
+failing grade	25	\b(grade\s*:\s*F\b|you\s+did\s+not\s+pass|failing\s+grade)	Grade: F
+# Office work
+excel resources	20	\b(cannot\s+complete\s+this\s+task\s+with\s+available\s+resources|ran\s+out\s+of\s+resources\s+while)	Excel cannot complete this task with available resources.
+excel circular	10	\bcircular\s+references?\b.{0,80}\b(formula|warning|calculate)|\bthere\s+are\s+one\s+or\s+more\s+circular\s+references	There are one or more circular references where a formula refers to its own cell
+excel formula	9	#REF!|#VALUE!|#DIV/0!|#NAME\?	=SUM(A1) #REF!
+corrupt document	28	\b(found\s+unreadable\s+content|file\s+is\s+corrupt(ed)?\s+and\s+cannot\s+be\s+opened|problem\s+with\s+its?\s+contents)	Word found unreadable content in report.docx
+locked for editing	13	\blocked\s+for\s+editing\s+by\b	report.xlsx is locked for editing by another user
+save conflict	27	\b(upload\s+blocked|sync\s+conflict|we\s+couldn'?t\s+merge\s+(your\s+)?changes|changes\s+could\s+not\s+be\s+saved)	UPLOAD BLOCKED Sign in to keep your changes
+read only	11	\b(opened\s+(as|in)\s+read-?only|protected\s+view\b.{0,40}\bbe\s+careful)	This workbook was opened as read-only
+call dropped	22	\b(we\s+couldn'?t\s+connect\s+(you|the\s+call)|call\s+(was\s+)?dropped|your\s+internet\s+connection\s+is\s+unstable)\b	Your internet connection is unstable
+no mic	18	\b(no\s+(microphone|camera|audio\s+device)\s+(was\s+)?(found|detected)|(microphone|camera)\s+is\s+(blocked|not\s+working))	No microphone detected
+mailbox full	13	\b(mailbox|storage)\s+is\s+(almost\s+)?full\b|\bout\s+of\s+storage\b	Your mailbox is almost full
+outlook password	13	\b(Need\s+Password|connection\s+to\s+Microsoft\s+Exchange\s+is\s+unavailable)\b	Need Password
+it lockout	20	\b(your\s+organi[sz]ation('?s\s+policy)?\s+(has\s+)?(blocked|prevents)|blocked\s+by\s+your\s+((system|IT)\s+)?administrator|contact\s+your\s+((system|IT)\s+)?administrator)	This app has been blocked by your system administrator
+# Creative tools
+scratch disk	22	\bscratch\s+disks?\s+(is\s+|are\s+)?full\b	Could not initialize Photoshop because the scratch disks are full
+media offline	22	\bmedia\s+offline\b|\bmissing\s+media\b.{0,30}\b(locate|relink)|\brelink\s+media\b	Media Offline
+gpu memory full	24	\bgpu\s+memory\s+is\s+full\b|\b(out\s+of\s+(gpu|video)\s+memory|CUDA\s+out\s+of\s+memory)	Your GPU memory is full.
+program error	26	\b(could\s+not\s+complete\s+your\s+request\s+because|a\s+serious\s+error\s+has\s+occurred)	Could not complete your request because of a program error.
+render failed	29	\b(render|export|encoding)\s+(has\s+)?failed\b|\bfailed\s+to\s+(render|export)\b|\berror\s+compiling\s+movie\b	Error compiling movie
+missing assets	12	\b(missing\s+fonts?\b.{0,30}\b(document|replace|activate)|missing\s+(plug-?ins?|textures?)|fonts?\s+(are|is)\s+missing)	Some fonts are missing
+audio dropout	18	\b(CPU\s+overload|audio\s+(drop\s*outs?\s+detected|device\s+(error|could\s+not\s+be\s+opened))|buffer\s+underrun)	CPU overload
+license expired	20	\b(your\s+)?(license|licence|subscription|trial)\s+(has\s+)?(expired|ended)\b|\bunlicensed\s+(app|product|copy)\b	Your license has expired
+autosave recover	28	\b(recover(ed)?\s+(unsaved|the\s+auto-?saved)|quit\s+unexpectedly\s+last\s+time|did\s+not\s+shut\s+down\s+(properly|correctly))	Photoshop did not shut down properly. Recover unsaved files?
