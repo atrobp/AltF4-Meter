@@ -647,43 +647,23 @@ namespace AltF4
         }
     }
 
-    // Optionally closes the active window when the meter hits 100, after a
-    // countdown that Esc cancels. It sends the same request Alt+F4 does.
+    // Optionally closes the active window the moment the meter hits 100. It sends
+    // the same request Alt+F4 does.
     class AutoClose
     {
-        public const double CountdownSeconds = 5;
         public const double RearmBelow = 80;
 
         public bool Enabled;
-        IntPtr target;
-        DateTime deadline;
         bool armed = true;
 
-        public bool Counting { get { return target != IntPtr.Zero; } }
-        public int SecondsLeft(DateTime now) { return Math.Max(1, (int)Math.Ceiling((deadline - now).TotalSeconds)); }
-        public void Cancel() { target = IntPtr.Zero; }
-
         // Returns the window to close now, or zero.
-        public IntPtr Step(DateTime now, bool maxed, double score, IntPtr foreground, bool closable, bool escape)
+        public IntPtr Step(bool maxed, double score, IntPtr foreground, bool closable)
         {
-            if (!Enabled) { Cancel(); armed = true; return IntPtr.Zero; }
-            if (Counting)
-            {
-                // Esc or leaving the window both call it off.
-                if (escape || foreground != target) { Cancel(); return IntPtr.Zero; }
-                if (now < deadline) return IntPtr.Zero;
-                IntPtr close = target;
-                Cancel();
-                return close;
-            }
+            if (!Enabled) { armed = true; return IntPtr.Zero; }
             if (score < RearmBelow) armed = true;
-            if (maxed && armed && closable)
-            {
-                armed = false;
-                target = foreground;
-                deadline = now.AddSeconds(CountdownSeconds);
-            }
-            return IntPtr.Zero;
+            if (!maxed || !armed || !closable) return IntPtr.Zero;
+            armed = false;
+            return foreground;
         }
 
         // Never the desktop, the taskbar or the meter itself.
@@ -868,8 +848,6 @@ namespace AltF4
         ToolStripMenuItem show;
         Icon icon;
         bool paused;
-        bool escapeWasDown;
-        int lastBeep;
 
         public App()
         {
@@ -961,8 +939,7 @@ namespace AltF4
             fast.Tick += delegate
             {
                 if (!paused) input.Poll();
-                // not while our own countdown is beeping
-                if (!paused && soundItem.Checked && !auto.Counting)
+                if (!paused && soundItem.Checked)
                 {
                     float peak = Speakers.Peak();
                     if (peak >= 0) speakers.Feed(peak, DateTime.UtcNow, meter);
@@ -980,35 +957,10 @@ namespace AltF4
 
         void StepAutoClose()
         {
-            DateTime now = DateTime.UtcNow;
-            bool down = (Native.GetAsyncKeyState(0x1B) & 0x8000) != 0;
-            bool escape = down && !escapeWasDown;
-            escapeWasDown = down;
-            if (paused) auto.Cancel();
-
             IntPtr foreground = Native.GetForegroundWindow();
-            bool maxed = meter.TakeMaxed();
-            bool wasCounting = auto.Counting;
-            IntPtr close = auto.Step(now, maxed && !paused, meter.Score, foreground,
-                maxed && AutoClose.Closable(foreground), escape);
+            bool maxed = meter.TakeMaxed() && !paused;
+            IntPtr close = auto.Step(maxed, meter.Score, foreground, maxed && AutoClose.Closable(foreground));
             if (close != IntPtr.Zero) AutoClose.Close(close);
-
-            if (auto.Counting)
-            {
-                int left = auto.SecondsLeft(now);
-                if (!wasCounting) { widget.Visible = true; lastBeep = 0; }
-                if (left != lastBeep) { lastBeep = left; System.Media.SystemSounds.Exclamation.Play(); }
-                widget.Status = "CLOSING IN " + left;
-                widget.Hint = "press Esc to cancel";
-                widget.Present();
-            }
-            else if (wasCounting)
-            {
-                widget.Status = paused ? "PAUSED" : null;
-                widget.Hint = null;
-                widget.Visible = show.Checked;
-                widget.Present();
-            }
         }
 
         void Refresh()
@@ -1391,22 +1343,14 @@ namespace AltF4
                 check("microphone opens and delivers audio (" + probe.BlocksHeard + " blocks)", !probe.Failed && probe.BlocksHeard > 5);
                 IntPtr a = (IntPtr)1, other = (IntPtr)2, none = IntPtr.Zero;
                 AutoClose auto = new AutoClose();
-                auto.Step(t, true, 100, a, true, false);
-                check("auto close is off by default", !auto.Counting);
+                check("auto close is off by default", auto.Step(true, 100, a, true) == none);
                 auto.Enabled = true;
-                auto.Step(t, true, 100, a, true, false);
-                check("100% starts a countdown", auto.Counting && auto.Step(t.AddSeconds(4.9), false, 95, a, false, false) == none);
-                check("window closes after 5 s", auto.Step(t.AddSeconds(5), false, 93, a, false, false) == a);
-                auto.Step(t.AddSeconds(6), true, 100, a, true, false);
-                check("no repeat until score drops", !auto.Counting);
-                auto.Step(t.AddSeconds(30), false, 50, a, false, false);
-                auto.Step(t.AddSeconds(31), true, 100, a, true, false);
-                auto.Step(t.AddSeconds(32), false, 99, a, false, true);
-                check("Esc cancels", !auto.Counting && auto.Step(t.AddSeconds(40), false, 90, a, false, false) == none);
-                auto.Step(t.AddSeconds(50), false, 50, a, false, false);
-                auto.Step(t.AddSeconds(51), true, 100, a, true, false);
-                auto.Step(t.AddSeconds(52), false, 99, other, false, false);
-                check("switching window cancels", !auto.Counting);
+                check("100% closes at once", auto.Step(true, 100, a, true) == a);
+                check("no repeat until score drops", auto.Step(true, 100, a, true) == none);
+                auto.Step(false, 50, a, false);
+                check("fires again after cooling", auto.Step(true, 100, other, true) == other);
+                auto.Step(false, 50, a, false);
+                check("desktop and meter are left alone", auto.Step(true, 100, a, false) == none);
 
                 using (Form victim = new Form())
                 {

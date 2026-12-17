@@ -25,10 +25,10 @@ cools slowly.
 Right-click, then Theme: Dark, Light, Neon, Terminal or Bubblegum (boxes), plus Redline (a precision gauge with a peak marker) and Vitals (a heart trace), both free-floating and animated.
 
 ## Auto Alt+F4
-Off every time the app starts; turn it on from the right-click menu. At 100% a
-5-second countdown begins, then the active window gets a normal close request.
-Press Esc or switch windows to cancel. It fires again only after the score has
-dropped below 80. **Unsaved work can be lost.**
+Off every time the app starts; turn it on from the right-click menu. The moment
+the meter hits 100%, the active window gets a normal close request. There is no
+warning and no way to cancel. It fires again only after the score has dropped
+below 80. **Unsaved work can be lost.**
 
 ## Sound
 Two right-click options, both off every time the app starts:
